@@ -1,0 +1,26 @@
+import psutil
+
+def ProcessDisplay():
+    Border = "*"*25
+    print(Border)
+    print("information of currently running process")
+    print(Border)
+    for proc in psutil.process_iter():
+       try:
+         info = proc.as_dict(attrs=['pid','name','username'])
+         info['vms'] = proc.memory_info().vms/(1024*1024)
+         print(info)
+       except (psutil.NoSuchProcess,psutil.AccessDenied,psutil.ZombieProcess):
+          pass
+        
+
+
+def main():
+    ProcessDisplay()
+
+
+
+
+
+if __name__ =="__main__":
+    main()
